@@ -56,8 +56,8 @@ jobs:
                 uses: actions/setup-go@v7
                 with:
                     # go-version: "1.23" # no need to give go version if you are providing the go.mod file
-                    go-version-file: go.mod
-                    cache-dependency-path: go.sum
+                    go-version-file: backend/go.mod
+                    cache-dependency-path: backend/go.sum
             -   name: Install go Packages
                 run: go mod download
             -   name: Run Go Formater
