@@ -44,6 +44,10 @@ services:
     depends_on:
       - backend
 
+volumes:
+  pgdata:
+
+
 #   # Local stand-in for the Envoy Gateway on EKS. It is the one door to the app.
 #   gateway:
 #     image: nginx:alpine
