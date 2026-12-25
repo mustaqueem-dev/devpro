@@ -10,6 +10,9 @@ jobs:
     frontend:
         # Github runner
         runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: ./frontend
         steps:
             -   name: Checkout Code
                 uses: actions/checkout@v7
