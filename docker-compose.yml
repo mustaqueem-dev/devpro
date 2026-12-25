@@ -16,7 +16,7 @@ services:
       timeout: 3s
       retries: 10
     ports:
-      - "${POSTGRES_HOST_PORT}:5432"
+      - "127.0.0.1:${POSTGRES_HOST_PORT:-5432}:5432"
 
   backend:
     build:
@@ -32,7 +32,7 @@ services:
       postgres:
         condition: service_healthy
     ports:
-      - "${BACKEND_HOST_PORT}:${BACKEND_PORT}"   # host:container — direct curl/debug; the UI uses the gateway
+      - "${BACKEND_HOST_PORT:-8081}:${BACKEND_PORT:-8080}"   # host:container — direct curl/debug; the UI uses the gateway
 
   frontend:
     build:
@@ -43,9 +43,12 @@ services:
     image: mustaqueemdev/devpro-fe:latest
     depends_on:
       - backend
+    ports:
+      - "${FRONTEND_HOST_PORT:-4173}:${FRONTEND_PORT:-4173}"
 
 volumes:
   pgdata:
+
 
 
 #   # Local stand-in for the Envoy Gateway on EKS. It is the one door to the app.
