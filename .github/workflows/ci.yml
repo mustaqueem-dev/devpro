@@ -38,8 +38,8 @@ jobs:
             - name: Build and Push
               uses: docker/build-push-action@v7
               with:
-                # context: ./frontend
-                # file: ./frontend/Dockerfile
+                context: ./frontend
+                file: ./frontend/Dockerfile
                 push: true
                 tags: ${{ vars.DOCKERHUB_USERNAME }}/devpro-fe:latest
     # backend:
