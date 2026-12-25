@@ -39,15 +39,44 @@ jobs:
               uses: docker/build-push-action@v7
               with:
                 context: ./frontend
-                # file: ./frontend/Dockerfile
+                # file: ./frontend/Dockerfile # use it if the file name is like Dockerfile.dev or dockerfile.dev , means custom name of your dockerfile you u use.
                 push: true
                 tags: ${{ vars.DOCKERHUB_USERNAME }}/devpro-fe:latest
-    # backend:
-    #     runs-on: ubuntu-latest
-    #     steps:
-    #         -   Lint
-    #         -   Test
-    #         -   Build
-    #         -   Push
+    backend:
+        # Github runner
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: ./backend
+        steps:
+            -   name: Checkout Code
+                uses: actions/checkout@v7
 
- 
+            -   name: Frontend Linter (setup go)
+                uses: actions/setup-go@v6
+                with:
+                    go-version: "1.23"
+                    go-version-file: go.mod
+                    cache-dependency-path: go.sum
+            -   name: Install go Packages
+                run: go mod download
+            -   name: Run Go Formater
+                run: go fmt
+            -   name: Run Go Vet
+                run: go vet
+            
+            -   name: Run Test
+                run: go test
+            - name: Login to Docker Hub (Login)
+              uses: docker/login-action@v4
+              with:
+                    username: ${{ vars.DOCKERHUB_USERNAME }}
+                    password: ${{ secrets.DOCKERHUB_TOKEN }}
+          
+            - name: Build and Push
+              uses: docker/build-push-action@v7
+              with:
+                context: ./backend
+                # file: ./frontend/Dockerfile # use it if the file name is like Dockerfile.dev or dockerfile.dev , means custom name of your dockerfile you u use.
+                push: true
+                tags: ${{ vars.DOCKERHUB_USERNAME }}/devpro-be:latest
