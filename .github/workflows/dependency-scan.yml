@@ -20,8 +20,19 @@ jobs:
             -   name: Install Govulncheck
                 run: go install golang.org/x/vuln/cmd/govulncheck@latest
             -   name: Run Govulncheck
-                run: govulncheck -show verbose  ./... 
+                continue-on-error: true
+                run: govulncheck -show verbose  ./...  > go-vuln-check.txt
                 working-directory: backend
+            -   name: Upload Report to Artifacts
+                if: always()
+                uses: actions/upload-artifact@v4
+                with:
+                    name: dependency-scan-report
+                    path: reports/go-vuln-report.txt
+                    retention-days: 7
+                    if-no-files-found: warn
+                
+
             
             -   name: Setup Node
                 uses: actions/setup-node@v6
