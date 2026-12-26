@@ -20,3 +20,4 @@ jobs:
     # Dependency Scanning
     docker-checks:
         uses: ./.github/workflows/docker-scan.yml
+        secrets: inherit # for passing the secrets and password
