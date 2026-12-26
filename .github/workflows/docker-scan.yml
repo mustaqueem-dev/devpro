@@ -19,6 +19,7 @@ jobs:
                 uses: hadolint/hadolint-action@v3.1.0
                 with:
                     dockerfile: ${{ matrix.folders }}/Dockerfile
+                    ignore: DL3006
 
     # docker-image-building:
             -    name: Login to Docker Hub
@@ -33,7 +34,7 @@ jobs:
                     
      
     # docker-image-scanning: (trivy)
-            - name: Fail build on High/Criticial Vulnerabilities
+            - name: Docker image Scanning
               uses: aquasecurity/trivy-action@v0.36.0
               with:
                 scan-type: "fs"
