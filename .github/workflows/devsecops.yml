@@ -21,3 +21,8 @@ jobs:
     docker-checks:
         uses: ./.github/workflows/docker-scan.yml
         secrets: inherit # for passing the secrets and password
+
+    # Dependency Scanning
+    code-quality-checks:
+        uses: ./.github/workflows/sonar-scan.yml
+        secrets: inherit
