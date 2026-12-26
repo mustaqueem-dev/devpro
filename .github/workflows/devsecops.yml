@@ -8,3 +8,7 @@ jobs:
     # Code Stage (with Shift left)
     code-quality:
         uses: ./.github/workflows/code-quality-scan.yml
+
+    # Secret Scanning
+    secret-scanning:
+        uses: ./.github/workflows/secret-scan.yml
