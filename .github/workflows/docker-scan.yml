@@ -37,10 +37,11 @@ jobs:
             - name: Docker image Scanning
               uses: aquasecurity/trivy-action@v0.36.0
               with:
-                scan-type: "fs"
+                scan-type: "image"
                 format: table
-                scan-ref: ${{ vars.DOCKERHUB_USERNAME }}/devpro-${{matrix.folders}}:latest
+                image-ref: ${{ vars.DOCKERHUB_USERNAME }}/devpro-${{matrix.folders}}:latest
                 severity: HIGH,CRITICAL
                 ignore-unfixed: true
                 exit-code: 1 # On a subsequent call to the action we know trivy is already installed so can skip this
-                skip-setup-trivy: true
+                # skip-setup-trivy: true
+                # exit-code: 1
