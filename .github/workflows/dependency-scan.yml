@@ -25,7 +25,7 @@ jobs:
                 working-directory: backend
             -   name: Upload Report to Artifacts
                 if: always()
-                uses: actions/upload-artifact@v4
+                uses: actions/upload-artifact@v7
                 with:
                     name: dependency-scan-report
                     path: reports/go-vuln-report.txt
