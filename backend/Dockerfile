@@ -1,7 +1,7 @@
 # Override GO_IMAGE for local builds without a dhi.io login (see .env.example).
 ARG GO_IMAGE=dhi.io/golang:1-alpine
 
-FROM ${GO_IMAGE}:1.26-alpine AS builder
+FROM ${GO_IMAGE} AS builder
 
 WORKDIR /app
 
@@ -11,7 +11,7 @@ RUN go mod download
 COPY . .
 RUN CGO_ENABLED=0 go build -o devboard-backend .
 
-FROM ${GO_IMAGE}:1.26-alpine
+FROM ${GO_IMAGE}
 
 WORKDIR /app
 
