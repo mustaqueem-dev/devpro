@@ -1,0 +1,10 @@
+# Goal - To Run End to End DevSecOps Pipeline
+name: DevSecOps
+
+on:
+    push:
+        branches: [main]
+jobs:
+    # Code Stage (with Shift left)
+    code-quality:
+        uses: ./.github/workflows/code-quality-scan.yml

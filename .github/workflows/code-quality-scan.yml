@@ -1,0 +1,43 @@
+# Goal - I have to do do SAST for my Code
+name: Code Quality
+
+on:
+    workflow_call: # you can call this workflow befor/after any other workflow
+
+jobs:
+    sast:
+        runs-on: ubuntu-latest
+        steps:
+            -   name: Code Checkout
+                uses: actions/checkout@v7
+            
+            -   name: Setup NodeJs
+                uses: actions/setup-node@v6
+                with:
+                    node-version: '24'
+                    cache: npm
+                    cache-dependency-path: frontend/package-lock.json
+
+            -   name: Install npm Packages
+                run: npm install
+                working-directory: frontend
+
+            -   name: Run Linter
+                run: npm run lint
+                working-directory: frontend
+
+            -   name: Frontend Linter (setup go)
+                uses: actions/setup-go@v7
+                with:
+                    # go-version: "1.23" # no need to give go version if you are providing the go.mod file
+                    go-version-file: backend/go.mod
+                    cache-dependency-path: backend/go.sum
+            -   name: Install go Packages
+                run: go mod download
+            -   name: Run Go Formater
+                run: go fmt
+            -   name: Run Go Vet
+                run: go vet
+            
+            -   name: Run Test
+                run: go test
