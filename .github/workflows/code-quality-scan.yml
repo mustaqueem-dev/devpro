@@ -34,14 +34,14 @@ jobs:
                     cache-dependency-path: backend/go.sum
             -   name: Install go Packages
                 run: go mod download
-                working-directory: backend
+                working-directory: ./backend
             -   name: Run Go Formater
                 run: go fmt
-                working-directory: backend
+                working-directory: ./backend
             -   name: Run Go Vet
                 run: go vet
-                working-directory: backend
+                working-directory: ./backend
             
             -   name: Run Test
                 run: go test
-                working-directory: backend
+                working-directory: ./backend
