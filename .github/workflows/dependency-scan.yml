@@ -11,25 +11,29 @@ jobs:
         steps:
             -   name: Code Checkout
                 uses: actions/checkout@v7
+            -   name: Make reports dir
+                run: mkdir -p reports
             -   name: Setup Go
                 uses: actions/setup-go@v6
                 with:
                     go-version: 1.26
                     go-version-file: backend/go.mod
                     cache-dependency-path: backend/go.mod
-            -   name: Install Govulncheck
+            -   name: Govulncheck
                 run: go install golang.org/x/vuln/cmd/govulncheck@latest
-            -   name: Run Govulncheck
-                continue-on-error: true
-                working-directory: backend
-                run: |
-                    govulncheck -show verbose  ./...  > reports/go-vuln-report.txt 2>&1: true
+            - name: Govulncheck
+              continue-on-error: true
+              run: |
+                go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+                (cd backend && govulncheck ./...) | tee reports/backend-govulncheck.txt
+
+
             -   name: Upload Report to Artifacts
                 if: always()
                 uses: actions/upload-artifact@v7
                 with:
                     name: go-vuln-report
-                    path: backend/reports/go-vuln-report.txt
+                    path: reports/
                     retention-days: 7
                     if-no-files-found: error
                 
