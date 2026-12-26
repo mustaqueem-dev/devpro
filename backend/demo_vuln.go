@@ -1,11 +1,12 @@
 package main
 
-import(
+import (
 	"fmt"
-	"golang.org/x/text/language"
+	"gopkg.in/yaml.v2"
 )
 
-func demoVulnParse() {
-	tag, err := language.Parse("en-US")
-	fmt.Println(tag, err)
+func demoYAML() {
+	var out map[string]string
+	err := yaml.Unmarshal([]byte("env: demo"), &out)
+	fmt.Println(out, err)
 }
