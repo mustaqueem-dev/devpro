@@ -21,16 +21,18 @@ jobs:
                 run: go install golang.org/x/vuln/cmd/govulncheck@latest
             -   name: Run Govulncheck
                 continue-on-error: true
-                run: govulncheck -show verbose  ./...  > go-vuln-check.txt
                 working-directory: backend
+                run: |
+                    mkdir -p reports
+                    govulncheck -show verbose  ./...  > reports/go-vuln-check.txt
             -   name: Upload Report to Artifacts
                 if: always()
                 uses: actions/upload-artifact@v7
                 with:
-                    name: dependency-scan-report
+                    name: go-vuln-report
                     path: reports/go-vuln-report.txt
                     retention-days: 7
-                    if-no-files-found: warn
+                    if-no-files-found: error
                 
 
             
