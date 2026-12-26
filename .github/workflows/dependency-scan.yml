@@ -22,7 +22,7 @@ jobs:
                 run: |
                     set -o pipefail
 
-                    go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
+                    go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
 
                     (cd backend && govulncheck ./...) | tee reports/backend-govulncheck.txt
             
