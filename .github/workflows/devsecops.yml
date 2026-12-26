@@ -15,4 +15,4 @@ jobs:
     
     # Dependency Scanning
     dependency-scanning:
-        uses: ./.github/workflows/dependency.yml
+        uses: ./.github/workflows/dependency-scan.yml
