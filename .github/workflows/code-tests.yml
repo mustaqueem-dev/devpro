@@ -6,6 +6,10 @@ on:
 jobs:
     code-testing:
         runs-on: ubuntu-latest
+        # strategy:
+        #     fail-fast: false
+        #     matrix:
+        #         folders: ['frontend','backend']
         steps:
             - name: Checkout Code
               uses: actions/checkout@v7
@@ -18,12 +22,15 @@ jobs:
                   cache-dependency-path: frontend/package-lock.json
             - name: Install npm Packages
               run: npm ci
+              working-directory: frontend
 
             - name: Run Linter
               run: npm run lint
+              working-directory: frontend
 
             - name: Run Tests
               run: npm run test
+              working-directory: frontend
             
             -   name: Backend Linter (setup go)
                 uses: actions/setup-go@v7
@@ -33,12 +40,16 @@ jobs:
                     cache-dependency-path: backend/go.sum
             -   name: Install go Packages
                 run: go mod download
+                working-directory: backend
 
             -   name: Run Go Formater
                 run: go fmt
+                working-directory: backend
 
             -   name: Run Go Vet
                 run: go vet
+                working-directory: backend
             
             -   name: Run Test
                 run: go test
+                working-directory: backend
