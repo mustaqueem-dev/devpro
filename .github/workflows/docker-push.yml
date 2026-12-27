@@ -1,10 +1,10 @@
 # Goal - I have to Lint, Build, Test the code for Frontend & Backend
 # Then Push the image to docker hub
 
-name: CI
+name: Docker push
 
 on:
-    workflow_dispatch:
+    workflow_call:
         # branches: [main]
 jobs:
     build-image-and-push:   
