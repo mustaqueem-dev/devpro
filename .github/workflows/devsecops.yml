@@ -43,4 +43,7 @@ jobs:
         secrets: inherit
     
     # Dast Scan
-    
+    dast-checks:
+        uses: ./.github/workflows/dast.yml
+        needs: [deploy]
+        secrets: inherit
