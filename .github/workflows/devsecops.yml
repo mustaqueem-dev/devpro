@@ -6,7 +6,7 @@ on:
         branches: [main]
 jobs:
     # Code Stage (with Shift left)
-    code-quality:
+    code-lint:
         uses: ./.github/workflows/code-quality-scan.yml
 
     # Secret Scanning
@@ -22,7 +22,16 @@ jobs:
         uses: ./.github/workflows/docker-scan.yml
         secrets: inherit # for passing the secrets and password
 
-    # Dependency Scanning
+    # Sonar code qality Scanning
     sonar-qube-checks:
         uses: ./.github/workflows/sonar-scan.yml
+        secrets: inherit
+    
+    # Code Tests run the integration test and other tests
+    code-tests-checks:
+        uses: ./.github/workflows/code-tests.yml
+    # Push to docker hub
+    docker-push:
+        uses: ./.github/workflows/docker-push.yml
+        needs: [code-lint,code-tests-checks, sonar-qube-checks, docker-checks,dependency-checks ]
         secrets: inherit
