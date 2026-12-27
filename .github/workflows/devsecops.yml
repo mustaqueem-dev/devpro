@@ -46,4 +46,6 @@ jobs:
     dast-checks:
         uses: ./.github/workflows/dast.yml
         needs: [deploy]
+        permissions:
+           contents: read
         secrets: inherit
