@@ -35,3 +35,12 @@ jobs:
         uses: ./.github/workflows/docker-push.yml
         needs: [code-lint,code-tests-checks, sonar-qube-checks, docker-checks,dependency-checks ]
         secrets: inherit
+
+    # Deploy
+    deploy:
+        uses: ./.github/workflows/deploy.yml
+        needs: [docker-push]
+        secrets: inherit
+    
+    # Dast Scan
+    
