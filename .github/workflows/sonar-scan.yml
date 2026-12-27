@@ -16,5 +16,6 @@ jobs:
                 uses: SonarSource/sonarqube-scan-action@v9
                 env:
                     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-                    SONAR_HOST_URL: ${{ vars.SONAR_URL }}
+                    # SONAR_HOST_URL: ${{ vars.SONAR_URL }}
+                    SONAR_HOST_URL: http://15.134.219.80:9000
 
